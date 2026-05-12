@@ -1,0 +1,27 @@
+[Unit]
+Description=Runlog Stable Web Downloader
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+WorkingDirectory=/home/work/log_downloader
+ExecStart=/home/work/log_downloader/log_downloader
+
+Restart=always
+RestartSec=5
+
+User=root
+Group=root
+
+# 防止异常卡死，允许 systemd 正常停止
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# 日志输出到 journalctl
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
